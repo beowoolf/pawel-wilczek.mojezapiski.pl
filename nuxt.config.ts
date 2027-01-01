@@ -102,12 +102,20 @@ export default defineNuxtConfig({
         },
       ],
     },
-    workbox: {
+    generateSW: {
+      // @vite-pwa/nuxt dopisuje '**/_payload.json', którego build SSR nie generuje.
+      globStrict: false,
+      // W SSR strona '/' nie trafia do precache, a domyślny fallback blokuje service worker.
+      navigateFallback: null,
       globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
       runtimeCaching: [
         {
+          // Generator service workera nie obsługuje tu wyrażenia regularnego.
           urlPattern: ({ url }) =>
-            /\.(?:png|jpe?g|webp|pdf)$/i.test(url.pathname),
+            url.pathname.includes('.') &&
+            ['png', 'jpg', 'jpeg', 'webp', 'pdf'].includes(
+              (url.pathname.split('.').pop() ?? '').toLowerCase(),
+            ),
           handler: 'CacheFirst',
           options: {
             cacheName: 'public-media',
