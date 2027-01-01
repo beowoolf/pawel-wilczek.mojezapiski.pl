@@ -20,6 +20,7 @@
     "lintfix": "prettier --write --list-different . && yarn lint:js --fix && yarn lint:style --fix",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:install-browser": "playwright-core install chromium",
     "ci:basic": "yarn && yarn lint && yarn test",
     "ci": "yarn ci:basic && yarn build"
   },
@@ -62,6 +63,7 @@
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
+    "playwright-core": "^1.66.1",
     "postcss": "^8.5.35",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.3",
